@@ -1,5 +1,12 @@
 # Casita E-ink Dashboard (TRMNL 7.5" OG DIY Kit + ESPHome)
 
+> **Propane update, 2026-12-11:** the four existing propane entity IDs now
+> belong to **Mopeka-backed HA template helpers**, not the retired DYP/ESPHome
+> monitor. Keeping their IDs updates the deployed e-ink inputs without a
+> reflash. Percent/pounds remain estimates while physical calibration is
+> deferred. Demo mode was verified off and a display refresh was sent; physical
+> pixels were not inspected. See [Mopeka migration](../07-tank-monitor/mopeka-propane.md).
+
 A 7.5-inch e-paper panel mounted inside the Casita that shows the trailer's state at a glance: battery state of charge, voltage, current and time to empty or full; propane in each cylinder; and fresh, grey and black water levels. It runs ESPHome on the kit's XIAO ESP32-S3 Plus, reads the values from the trailer's Home Assistant over Wi-Fi, and redraws every minute. E-paper keeps the last image with no power, so the panel is readable in full sun and draws almost nothing between refreshes.
 
 ![Overview page layout](images/screen-layout.svg)
@@ -126,7 +133,7 @@ The configuration's `substitutions` block names every entity. Change a name ther
 | --- | --- | --- |
 | Battery | `sensor.casita_battery_monitor_state_of_charge`, `_voltage`, `_current`, `_power`, `_time_to_empty`, `_time_to_full`, `_daily_charged_energy`, `_daily_discharged_energy`, `binary_sensor.casita_battery_monitor_charging` | [mod 04](../04-battery-monitor-esp32/README.md), live |
 | Solar | `sensor.outside_casita_solar_panel_solar_power`, `_battery_current`, `_yield_today`, `_charge_state`, `_charger_error` | Victron SmartSolar MPPT through the Victron BLE integration, live |
-| Propane | `sensor.casita_tank_monitor_propane_1`, `_propane_1_remaining`, `_propane_2`, `_propane_2_remaining` | [mod 07](../07-tank-monitor/README.md) main device, live since 2026-10-27 |
+| Propane | `sensor.casita_tank_monitor_propane_1`, `_propane_1_remaining`, `_propane_2`, `_propane_2_remaining` | Since 2026-12-11: [Mopeka-backed HA template helpers](../07-tank-monitor/mopeka-propane.md), with stable IDs; estimated percent/pounds, calibration deferred |
 | Water | `sensor.casita_fresh_tank` (a Home Assistant template on the Garnet 709-BTP7 display's fresh reading), `sensor.casita_grey_tank` (a template on the grey tank's Mopeka Bluetooth sensor; 0% below the sensor's floor at about 53%), `sensor.casita_water_monitor_black_tank` (future); percent full | [mod 07](../07-tank-monitor/README.md). Both fresh and grey exist in the trailer's HA as of 2026-10-28. Mod 07's `sensor.casita_grey_tank_combined` (the measured value above 53%, an estimate from fresh-water use below) is what the Home Assistant dashboards show since 2026-11-01; switching the panel to it is a one-line change and a reflash, not yet done |
 | AC | `sensor.casita_ac_meter_panel_voltage`, `_panel_frequency`, `_panel_power`, `_panel_current`, `_shore_power`, `_shore_current`, `_panel_energy`; `sensor.casita_ac_source` (`shore` / `inverter` / `none` / `unknown`, a template on the trailer's HA) | [mod 10](../10-ac-power-meter/README.md), live (the shore clamp is not fitted yet, so shore reads 0) |
 | Inverter | `sensor.freedom_x_2000_mode`, `_load`, `_ac_output_power`, `_battery_current`, `binary_sensor.freedom_x_2000_problem` | [mod 11](../11-xantrex-freedom-x-inverter/README.md), live while the Bluetooth panel is powered |

@@ -1,4 +1,9 @@
-# Propane Sensors (DYP L06 under the 20 lb cylinders)
+# Retired Propane Sensors (DYP L06 under the 20 lb cylinders)
+
+> **Retired 2026-12-11.** The owner replaced both sensors with Mopeka Pro Check
+> Universal devices. The ESPHome integration and its calibration controls are
+> disabled; this file preserves the historical build, not current instructions.
+> See **[Mopeka propane sensors](mopeka-propane.md)** for the active setup.
 
 Part of [mod 07, the tank monitor](README.md). This guide covers the two propane sensors: choosing them, proving they read through the cylinder, the magnetic collars, mounting and calibration. The ESP32 that reads them is the tank monitor's **main device** (`casita-tank-monitor`); its wiring, firmware, installation and Home Assistant setup are in the [README](README.md).
 
