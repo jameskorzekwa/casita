@@ -1,5 +1,12 @@
 # Mod 07 components (tank monitor)
 
+**Propane update, 2026-12-11:** two **Mopeka Pro Check Universal (M1017)**
+sensors are on hand and installed (owner confirmation and live HA readings).
+They replace the two DYP L06 sensors and propane ESPHome device below; no new
+purchases are needed for this migration. Purchase source/date was not checked.
+The older `need` entries for building DYP collars/wiring are historical, not
+an active shopping list. See [the current setup](mopeka-propane.md).
+
 Merged **2026-10-27** from the propane monitor and water tank monitor lists, both created **2026-10-19** from their Parts tables; purchase tracking searched Amazon order history back to 2026-10-10 and Gmail for other vendors. This file tracks ownership and purchase status only; specifications are in the [README](README.md#parts), [propane.md](propane.md#parts) and [water-tanks.md](water-tanks.md#parts).
 
 Status values: `need`, `have` (owner confirmed), `probably-have` (in purchase history, unconfirmed), `to-buy`, `ordered`, `shipped`, `delivered`, `not-needed`.

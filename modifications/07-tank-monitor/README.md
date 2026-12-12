@@ -1,5 +1,12 @@
 # Tank Monitor to Home Assistant (propane, fresh and grey)
 
+> **Propane replacement, 2026-12-11:** both DYP L06 sensors were replaced with
+> **Mopeka Pro Check Universal** Bluetooth sensors. HA, the home mirror and
+> e-ink inputs now use Mopeka through four stable template-helper IDs. The old
+> ESPHome integration is disabled. **Percentage calibration is explicitly
+> deferred**; percent and pounds remain estimates. Current setup, migration and
+> tests: **[Mopeka propane sensors](mopeka-propane.md)**.
+
 > **Grey level update, 2026-11-18:** the live grey gauge comes from the
 > **Grey 2 Garnet sender** (outlet-pipe corner), calibrated on a monitored full
 > fill and drain: 66 raw = full, 0 = basically empty (small residual possible).
@@ -10,7 +17,11 @@
 > [garnet-direct-configuration.md](garnet-direct-configuration.md). These
 > supersede the older Mopeka-only and fresh-water estimate descriptions below.
 
-Propane in both 20 lb cylinders and the fresh and grey water levels in the trailer's Home Assistant, with nothing inside any tank. One ESPHome device for propane and two Bluetooth products for the water tanks:
+Propane in both 20 lb cylinders and the fresh and grey water levels are in the
+trailer’s Home Assistant, with nothing inside any tank. The current sources are
+two Mopeka propane sensors and the Garnet water-tank controller; the grey Mopeka
+is diagnostic only. The table, diagram and build instructions below are the
+**historical October DYP/ESPHome design**, superseded by the dated updates above:
 
 | Device | ESPHome name | Reads | Where | Power |
 | --- | --- | --- | --- | --- |
@@ -20,13 +31,14 @@ Propane in both 20 lb cylinders and the fresh and grey water levels in the trail
 
 The propane device publishes percentages, pounds and diagnostics over Wi-Fi and has a local web page that shows its readings at the campsite without Home Assistant; the water tanks are read by the trailer's Home Assistant Pi over Bluetooth. The black tank is left for later (a second sender on the Garnet display).
 
-![System overview](images/system-overview.svg)
+![Historical October system overview — not the current propane installation](images/system-overview.svg)
 
 This README covers the project as a whole and the main device: wiring, firmware, installation and Home Assistant. The sensors have their own guides:
 
 | Guide | Covers |
 | --- | --- |
-| [propane.md](propane.md) | The L06 sensors: what to order, proving they read through the cylinder, the magnetic collars, mounting, calibration (Steps P1-P7) |
+| [mopeka-propane.md](mopeka-propane.md) | Current Mopeka propane sensors, stable HA IDs, consumers, estimates and deferred calibration |
+| [propane.md](propane.md) | Retired L06 design: build history, magnetic collars and historical calibration (Steps P1-P7) |
 | [water-tanks.md](water-tanks.md) | The fresh tank's Garnet display and the grey tank's Mopeka sensor: Home Assistant, mounting, calibration (Steps G1-G4) |
 | [components.md](components.md) | Ownership and purchase status of every part |
 
@@ -370,23 +382,37 @@ mode: single
 
 The Remote Home Assistant link to the home Home Assistant mirrors whichever Casita entities carry the **`shared`** label (a service on bee2 keeps the link's include list and the **Casita RV** area in step with the label; see the agent-config `home-assistant/casita.md`). Mirrors arrive as `sensor.rv_casita_tank_monitor_propane_1`, `sensor.rv_casita_fresh_tank`, `sensor.rv_casita_grey_tank` and so on, with friendly names starting `RV `.
 
-Labeled `shared` on 2026-10-28 for this project: the two propane percentages and pounds remaining, the two **Coupling OK** sensors, `sensor.casita_fresh_tank` (already shared by the owner), `sensor.casita_grey_tank`, the Mopeka's reading quality and battery, and `sensor.casita_ac_source`; on 2026-11-01, `sensor.casita_grey_tank_combined` and `sensor.casita_grey_estimate`. On the home side, display precision was set (percent 0, pounds 1) because ESPHome's `accuracy_decimals` does not cross the link, and the **Casita RV** dashboard gained fresh and grey gauges, propane gauges, a **Tanks** card and the AC source and shore rows.
+**Current propane sharing, 2026-12-11:** the two Mopeka devices and four
+Mopeka-backed percentage/pounds helpers are `shared`. The old DYP **Coupling
+OK**, echo/filter diagnostics and calibration controls are unshared, and their
+obsolete home mirrors are disabled/hidden. The four stable helper IDs still
+have `rv_` mirrors. See [the migration record](mopeka-propane.md).
+
+**Historical sharing, 2026-10-28 / 2026-11-01:** the original percentages,
+pounds, Coupling OK sensors, water gauges and AC-source helpers were shared.
+The DYP-specific part of that list was superseded on 2026-12-11; it is not the
+current import list.
 
 ### Dashboards
 
 | Where | Dashboard | What it shows |
 | --- | --- | --- |
-| Trailer Home Assistant | **Casita Status** (`/casita-status/status`, in the sidebar; created 2026-10-28) | Everything on the trailer in one page: battery, fresh and grey gauges; propane gauges; battery, solar, propane (with echo strength, coupling, Mark Full and full-level numbers), water (the combined grey gauge, the measured and estimated values with their helpers and the Mark full and Mark dumped buttons, the raw Garnet and Mopeka readings and their batteries, the alert threshold), AC power (meter and source), the inverter (switch, status, settings) and a 24 h graph; lights and switches; the thermostat; and a **Devices** card with each ESPHome device's Wi-Fi and uptime |
+| Trailer Home Assistant | **Casita Status** (`/casita-status/status`, in the sidebar; created 2026-10-28) | Battery, water, solar, AC/inverter, lights, thermostat and device status. Since 2026-12-11 propane shows Mopeka-backed estimated percent/pounds; Maintenance shows native height, reading quality, temperature and battery. DYP diagnostics, Mark Full/full-level controls and retired-monitor Wi-Fi/uptime/IP rows were removed |
 | Home Home Assistant | **Casita RV** (`/casita-rv/casita`) | The `shared` mirrors: battery, fresh and grey (the combined gauge; measured and estimated in the Tanks card), propane, tanks, solar, AC power, inverter, thermostat, Casita updates |
 | E-ink panel in the trailer | [mod 08](../08-eink-dashboard/README.md) | Overview, details and power pages |
 
 ### Local web page
 
-On the trailer's Wi-Fi, open `http://casita-tank-monitor.local` (or the device's IP address) and log in with the `web_server` username and password. It shows every propane entity and the Mark Full and Read buttons.
+**Historical DYP feature, retired 2026-12-11:** the ESP32's local web page
+showed its propane entities and Mark Full/Read buttons. It is **not** a source of
+current Mopeka readings and should not be used for calibration. Use the native
+Mopeka entities and the HA maintenance card instead.
 
 ## Testing Checklist
 
-The per-sensor checks are in [propane.md](propane.md#testing-checklist) and [water-tanks.md](water-tanks.md#testing-checklist). For the main device:
+The following checks describe the **retired DYP main device**. Current propane
+verification is in [mopeka-propane.md](mopeka-propane.md); historical sensor
+checks remain in [propane.md](propane.md#testing-checklist).
 
 1. On the bench with nothing connected: both `propane` scripts log `No valid frame` and the web page lists every entity.
 2. Each sensor connected on its own pins reads without disturbing the other: a propane reading arrives every minute on both cylinders.
@@ -398,7 +424,9 @@ The per-sensor checks are in [propane.md](propane.md#testing-checklist) and [wat
 
 ## Troubleshooting
 
-Sensor-specific problems are in [propane.md](propane.md#troubleshooting) and [water-tanks.md](water-tanks.md#troubleshooting). For the main device:
+The following troubleshooting table is for the **retired DYP main device**,
+not the Mopeka installation. Sensor-specific historical details remain in
+[propane.md](propane.md#troubleshooting) and [water-tanks.md](water-tanks.md#troubleshooting).
 
 | Symptom | Likely cause | Fix |
 | --- | --- | --- |

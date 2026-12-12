@@ -12,7 +12,7 @@ This repository is the maintained record for James's 2026 Casita Liberty 17 Delu
 | Battery bank, fuses, busbars, cables | `modifications/01-second-battery/README.md` |
 | A/C soft start | `modifications/02-ac-soft-start/README.md` |
 | Battery monitor / ESPHome / Home Assistant | `modifications/04-battery-monitor-esp32/` |
-| Tank levels (propane L06 on ESPHome; fresh SeeLeveL via a Garnet 709-BTP7 Bluetooth display; grey Mopeka via Bluetooth) | `modifications/07-tank-monitor/` (propane device installed 2026-10-27; mod 09 merged into it) |
+| Tank levels (Mopeka propane; Garnet Soul fresh/grey; grey Mopeka diagnostic only) | `modifications/07-tank-monitor/`, especially `mopeka-propane.md`: 2026-12-11 migration retains four compatibility IDs as Mopeka-backed template helpers; DYP ESPHome retired, percentage calibration deferred |
 | Xantrex Freedom X inverter, Bluetooth remote panel, `ha-xantrex-freedom` HA integration | `modifications/11-xantrex-freedom-x-inverter/README.md` |
 | Trailer level (side to side, front to back) / LSM6DS3TR-C / ESPHome | `modifications/13-rv-level-sensor/` (planned, not built) |
 | Overall plan, research and decisions | `docs/off-grid-upgrade-plan.md` |

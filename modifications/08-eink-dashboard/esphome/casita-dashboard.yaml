@@ -39,9 +39,11 @@ substitutions:
   solar_yield_today: sensor.outside_casita_solar_panel_yield_today
   solar_state: sensor.outside_casita_solar_panel_charge_state
   solar_error: sensor.outside_casita_solar_panel_charger_error
-  # Tank monitor (mod 07). Propane from the casita-tank-monitor ESPHome
-  # device; fresh is the owner's template on the Garnet 709-BTP7 display's
-  # reading; grey is a template on the Mopeka Bluetooth sensor's reading.
+  # Tank monitor (mod 07). Since 2026-12-11 these four propane IDs are
+  # HA template helpers backed by Mopeka, not the retired DYP/ESPHome device.
+  # IDs stay stable so deployed e-ink firmware needs no reflash.
+  # Percent/pounds are estimates; physical calibration is deferred.
+  # Fresh and grey are templates on the Garnet Bluetooth display.
   propane_1: sensor.casita_tank_monitor_propane_1
   propane_1_lb: sensor.casita_tank_monitor_propane_1_remaining
   propane_2: sensor.casita_tank_monitor_propane_2
